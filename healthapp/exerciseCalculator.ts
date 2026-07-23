@@ -1,0 +1,46 @@
+interface Result {
+  periodLength: number;
+  trainingDays: number;
+  success: boolean;
+  rating: number;
+  ratingDescription: string;
+  target: number;
+  average: number;
+}
+
+function calculateExercise(hours: number[], target: number): Result {
+  let sum = 0;
+  let trainingDays: number = 0;
+  for (let i = 0; i < hours.length; i++) {
+    if (hours[i] != 0) trainingDays += 1;
+    sum += hours[i];
+  }
+
+  const average: number = sum / hours.length;
+  const periodLength: number = hours.length;
+  const success: boolean = average >= target ? true : false;
+
+  let rating: number;
+  if (average <= target) {
+    rating = 2;
+  } else {
+    rating = 3;
+  }
+
+  let ratingDescription: string = "";
+
+  if (rating == 2) ratingDescription = "not too bad could be better";
+  if (rating == 3) ratingDescription = "excellent";
+
+  return {
+    periodLength,
+    trainingDays,
+    success,
+    rating,
+    ratingDescription,
+    target,
+    average,
+  };
+}
+
+console.log(calculateExercise([3, 0, 2, 4.5, 0, 3, 1],2))
