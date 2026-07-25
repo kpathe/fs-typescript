@@ -1,14 +1,11 @@
 export default function calculateBmi(height: number, weight: number): string {
   const bmi: number = weight / ((height * height) / 10000);
-  let msg: string = "";
-
-  if (bmi < 18.5) {
-    msg = "Underweight";
-  } else if (18.5 < bmi && bmi < 24.9) {
-    msg = "Normal range";
-  } else {
-    msg = "Overweight";
-  }
+  const msg =
+    bmi < 18.5
+      ? "Underweight"
+      : bmi < 24.9
+        ? "Normal range"
+        : "Overweight";
 
   return msg;
 }

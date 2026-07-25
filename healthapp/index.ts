@@ -34,7 +34,10 @@ app.get(`/bmi`, (req: Request, res: Response) => {
 });
 
 app.post("/exercises", (req, res) => {
-  const { daily_exercises, target } = req.body;
+  const { daily_exercises, target } = req.body as {
+    daily_exercises?: unknown;
+    target?: unknown;
+  };
 
   if (daily_exercises === undefined || target === undefined) {
     return res.status(400).json({
@@ -48,8 +51,7 @@ app.post("/exercises", (req, res) => {
     });
   }
 
-  // ensure items are numbers
-  if (!(daily_exercises as unknown[]).every((item: unknown) => typeof item === "number")) {
+  if (!daily_exercises.every((item: unknown) => typeof item === "number")) {
     return res.status(400).json({
       error: "malformatted parameters",
     });
