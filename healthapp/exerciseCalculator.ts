@@ -1,3 +1,4 @@
+import { isNotNumber } from "./utils.ts";
 interface Result {
   periodLength: number;
   trainingDays: number;
@@ -16,7 +17,10 @@ function calculateExercise(hours: number[], target: number): Result {
     sum += hours[i];
   }
 
-  const average: number = sum / hours.length;
+  let average: number = sum / hours.length;
+  if (isNotNumber(average)) {
+    average = 0;
+  }
   const periodLength: number = hours.length;
   const success: boolean = average >= target ? true : false;
 
