@@ -19,18 +19,22 @@ app.get(`/bmi`, (req: Request, res: Response) => {
   if (typeof height === "string" && typeof weight === "string") {
     const h = parseFloat(height);
     const w = parseFloat(weight);
+
+    if (isNaN(h) || isNaN(w))
+      return res.status(400).json({
+        error: "malformatted parameters",
+      });
     const message = calculateBmi(h, w);
-    return res.json({ weight: weight, height: height, bmi: message });
+    return res.json({ weight: w, height: h, bmi: message });
   } else {
     return res.status(400).json({
-      error: "malformed parameters",
+      error: "malformatted parameters",
     });
   }
 });
 
 app.post("/exercises", (req, res) => {
   const { daily_exercises, target } = req.body;
-  console.log(typeof daily_exercises);
 
   if (daily_exercises === undefined || target === undefined) {
     return res.status(400).json({
@@ -38,7 +42,14 @@ app.post("/exercises", (req, res) => {
     });
   }
 
-  if (typeof daily_exercises !== "object" || typeof target !== "number") {
+  if (!Array.isArray(daily_exercises) || typeof target !== "number") {
+    return res.status(400).json({
+      error: "malformatted parameters",
+    });
+  }
+
+  // ensure items are numbers
+  if (!(daily_exercises as unknown[]).every((item: unknown) => typeof item === "number")) {
     return res.status(400).json({
       error: "malformatted parameters",
     });
@@ -49,7 +60,7 @@ app.post("/exercises", (req, res) => {
   return res.json(result);
 });
 
-const PORT = 3003;
+const PORT = 3000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
