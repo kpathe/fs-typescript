@@ -1,5 +1,5 @@
 function calculateBmi(height: number, weight: number): string {
-  const bmi: number = weight / (height * height/10000);
+  const bmi: number = weight / ((height * height) / 10000);
   let msg: string = "";
 
   if (bmi < 18.5) {
@@ -13,4 +13,7 @@ function calculateBmi(height: number, weight: number): string {
   return msg;
 }
 
-console.log(calculateBmi(180, 74));
+const height: number = parseFloat(process.argv[2]);
+const weight: number = parseFloat(process.argv[3]);
+
+console.log(calculateBmi(height, weight));

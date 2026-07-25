@@ -43,4 +43,9 @@ function calculateExercise(hours: number[], target: number): Result {
   };
 }
 
-console.log(calculateExercise([3, 0, 2, 4.5, 0, 3, 1],2))
+const target: number = parseFloat(process.argv[2]);
+const hoursArray: number[] = process.argv
+  .slice(3)
+  .map((item) => parseFloat(item));
+
+console.log(calculateExercise(hoursArray, target));
